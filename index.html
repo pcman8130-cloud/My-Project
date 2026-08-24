@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이상화 SangHwa Lee</title>
+<meta name="description" content="테크니컬 서비스 기획자 이상화의 포트폴리오 — 핵심 역량, 배추리 매니저 케이스 스터디, 스킬셋">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --c-ink: #121210;
+    --c-ink-dim: #1e1e1b;
+    --c-line-ink: #34332e;
+    --c-muted-ink: #a6a59c;
+
+    --c-paper: #f5f5f1;
+    --c-paper-dim: #e8e7e1;
+    --c-line: #d8d7d1;
+    --c-muted: #6e6d66;
+
+    --c-accent: #ff3b1f;
+    --c-accent-dim: #c92e17;
+    --c-on-accent: #ffffff;
+
+    --f-display: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --f-eyebrow: "Anton", "Noto Sans KR", sans-serif;
+    --f-body: "Noto Sans KR", "Segoe UI", sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --fs-hero: clamp(2rem, 5.4vw, 4.6rem);
+    --fs-h1: clamp(1.7rem, 4vw, 2.9rem);
+    --fs-h2: clamp(1.4rem, 2.6vw, 1.9rem);
+    --fs-stat: clamp(1.8rem, 4.4vw, 3rem);
+
+    --pad: clamp(1.5rem, 5vw, 5rem);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  section[id]{ scroll-margin-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } *{ animation: none !important; transition: none !important; } }
+
+  body{
+    margin: 0;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--f-body);
+    font-size: var(--fs-body, 1.05rem);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3{ margin: 0; text-wrap: balance; }
+
+  a{ color: inherit; }
+
+  .eyebrow{
+    font-family: var(--f-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.82rem;
+  }
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position: sticky; top: 0; z-index: 20;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    border-bottom: 1px solid var(--c-line-ink);
+  }
+  .topbar-inner{
+    max-width: 1120px; margin: 0 auto;
+    padding: 0.9rem var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand-mini{ font-family: var(--f-eyebrow); letter-spacing: 0.08em; font-size: 0.95rem; white-space: nowrap; }
+  .topnav{ display: flex; gap: clamp(0.8rem, 2vw, 1.8rem); overflow-x: auto; scrollbar-width: none; }
+  .topnav::-webkit-scrollbar{ display: none; }
+  .topnav a{
+    font-family: var(--f-eyebrow); text-transform: uppercase; letter-spacing: 0.1em;
+    font-size: 0.72rem; text-decoration: none; color: var(--c-muted-ink);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent; padding-bottom: 2px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .topnav a:hover, .topnav a:focus-visible{ color: var(--c-paper); border-color: var(--c-accent); }
+
+  /* ---------- generic section ---------- */
+  section{ padding: clamp(3.5rem, 9vw, 7rem) 0; }
+  .on-ink{ background: var(--c-ink); color: var(--c-paper); }
+  .on-paper{ background: var(--c-paper); color: var(--c-ink); }
+
+  .section-head{ margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .section-head .eyebrow{ color: var(--c-accent-dim); display: block; margin-bottom: 0.8rem; }
+  .on-ink .section-head .eyebrow{ color: var(--c-accent); }
+  .section-head h2{ font-family: var(--f-display); font-weight: 900; font-size: var(--fs-h1); line-height: 1.15; }
+
+  mark{
+    background: var(--c-accent); color: var(--c-on-accent);
+    padding: 0.06em 0.28em; white-space: nowrap;
+    line-height: 1.05;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background: var(--c-ink); color: var(--c-paper);
+    padding-top: clamp(4rem, 12vw, 8rem);
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+    border-bottom: 1px solid var(--c-line-ink);
+  }
+  .hero .eyebrow{ color: var(--c-accent); margin-bottom: 1.2rem; }
+  .hero h1{
+    font-family: var(--f-display); font-weight: 900;
+    font-size: var(--fs-hero);
+    line-height: 1.28;
+    letter-spacing: 0.005em;
+  }
+  .hero-sub{
+    margin-top: 1.6rem;
+    max-width: 52ch;
+    color: var(--c-muted-ink);
+    font-size: 1.05rem;
+    display: flex; flex-direction: column; gap: 0.9rem;
+  }
+  .hero-sub p{ margin: 0; }
+  .hero-meta{
+    margin-top: clamp(2.4rem, 6vw, 3.6rem);
+    display: flex; flex-wrap: wrap; gap: 0.7rem 0.9rem;
+    padding-top: 1.6rem; border-top: 1px solid var(--c-line-ink);
+  }
+  .pill{
+    display: inline-flex; align-items: center; gap: 0.5em;
+    border: 1px solid var(--c-line-ink);
+    color: var(--c-paper);
+    text-decoration: none;
+    padding: 0.6em 1.05em;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-family: var(--f-mono);
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pill:hover, .pill:focus-visible{ background: var(--c-accent-dim); border-color: var(--c-accent-dim); color: var(--c-on-accent); }
+  .pill.solid{ background: var(--c-accent-dim); border-color: var(--c-accent-dim); color: var(--c-on-accent); }
+  .pill.solid:hover{ background: var(--c-accent); border-color: var(--c-accent); }
+  .on-paper .pill{ border-color: var(--c-line); color: var(--c-ink); }
+  .on-paper .pill:hover, .on-paper .pill:focus-visible{ background: var(--c-accent-dim); border-color: var(--c-accent-dim); color: var(--c-on-accent); }
+
+  .name-row{
+    margin-top: clamp(2.4rem, 6vw, 3.2rem);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1.2rem;
+  }
+  .name-row .name-kr{ font-family: var(--f-display); font-weight: 900; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+  .name-row .name-en{ font-family: var(--f-mono); color: var(--c-muted-ink); font-size: 0.95rem; }
+  .name-row .name-role{ font-family: var(--f-body); color: var(--c-muted-ink); font-size: 0.95rem; }
+
+  /* ---------- strengths grid ---------- */
+  .strength-grid{
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+  @media (max-width: 720px){ .strength-grid{ grid-template-columns: 1fr; } }
+  .strength-card{
+    background: var(--c-paper);
+    padding: clamp(1.6rem, 3vw, 2.4rem);
+    display: flex; flex-direction: column; gap: 0.9rem;
+  }
+  .strength-card .tag{ color: var(--c-accent-dim); }
+  .strength-card h3{ font-family: var(--f-display); font-weight: 900; font-size: 1.3rem; line-height: 1.35; }
+  .strength-card p{ margin: 0; color: var(--c-muted); font-size: 0.98rem; }
+  .strength-card .evidence{
+    margin-top: 0.4rem; padding-top: 0.9rem; border-top: 1px dashed var(--c-line);
+    font-family: var(--f-mono); font-size: 0.85rem; color: var(--c-ink);
+  }
+  .strength-card .evidence b{ color: var(--c-accent-dim); font-weight: 600; }
+
+  /* ---------- project / case study ---------- */
+  .project-head{ display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.4rem; }
+  .project-head .eyebrow{ color: var(--c-accent); }
+  .project-title{ font-family: var(--f-display); font-weight: 900; font-size: var(--fs-hero); line-height: 1; }
+  .project-desc{ color: var(--c-muted-ink); max-width: 60ch; font-size: 1.02rem; }
+
+  .role-list{ list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; max-width: 62ch; }
+  .role-list li{ padding-left: 1.3rem; position: relative; color: var(--c-muted-ink); font-size: 0.98rem; }
+  .role-list li::before{ content: "—"; position: absolute; left: 0; color: var(--c-accent); }
+
+  .stack-row{ display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.6rem 0 2.6rem; }
+  .chip{
+    font-family: var(--f-mono); font-size: 0.82rem;
+    border: 1px solid var(--c-line-ink); color: var(--c-muted-ink);
+    padding: 0.42em 0.9em; border-radius: 999px;
+  }
+
+  .case-list{ display: flex; flex-direction: column; gap: 1px; background: var(--c-line-ink); border: 1px solid var(--c-line-ink); margin-bottom: 2.6rem; }
+  .case-block{ background: var(--c-ink-dim); padding: clamp(1.5rem, 3vw, 2.2rem); }
+  .case-block h4{ font-family: var(--f-display); font-weight: 900; font-size: 1.2rem; margin-bottom: 1.1rem; }
+  .case-row{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.4rem 1rem; margin-bottom: 0.7rem; }
+  .case-row:last-child{ margin-bottom: 0; }
+  @media (max-width: 560px){ .case-row{ grid-template-columns: 1fr; gap: 0.3rem; } }
+  .case-row .label{ font-family: var(--f-mono); font-size: 0.76rem; color: var(--c-accent); text-transform: uppercase; letter-spacing: .05em; padding-top: 0.15em; }
+  .case-row p{ margin: 0; color: var(--c-muted-ink); font-size: 0.95rem; }
+
+  .links-row{ display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+  /* ---------- objective ---------- */
+  .objective-grid{ display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 780px){ .objective-grid{ grid-template-columns: 1fr; } }
+  .objective-head h2{ font-family: var(--f-display); font-weight: 900; font-size: var(--fs-h1); line-height: 1.2; }
+  .objective-body p{ margin: 0 0 1.1rem; color: var(--c-muted); max-width: 62ch; }
+  .objective-body p:last-child{ margin-bottom: 0; }
+
+  /* ---------- skills ---------- */
+  .skill-groups-grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.8rem, 4vw, 2.6rem) clamp(2rem, 5vw, 3.4rem); }
+  @media (max-width: 640px){ .skill-groups-grid{ grid-template-columns: 1fr; } }
+  .skill-group{ margin-bottom: 1.8rem; }
+  .skill-group:last-child{ margin-bottom: 0; }
+  .skill-group .eyebrow{ color: var(--c-accent); display: block; margin-bottom: 0.8rem; }
+  .skill-tags{ display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .on-paper .chip{ border-color: var(--c-line); color: var(--c-ink); background: var(--c-paper-dim); }
+
+  /* ---------- footer / contact ---------- */
+  .cta{
+    background: var(--c-ink); color: var(--c-paper);
+    text-align: left;
+  }
+  .cta h2{
+    font-family: var(--f-display); font-weight: 900;
+    font-size: var(--fs-hero);
+    line-height: 1.08;
+    margin-bottom: 2rem;
+  }
+  .cta h2 span{ color: var(--c-accent); }
+  .contact-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--c-line-ink); border: 1px solid var(--c-line-ink); margin-top: 2.4rem; }
+  @media (max-width: 720px){ .contact-grid{ grid-template-columns: 1fr; } }
+  .contact-item{
+    background: var(--c-ink); padding: 1.6rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    text-decoration: none; color: var(--c-paper);
+    transition: background .15s ease, color .15s ease;
+  }
+  .contact-item:hover, .contact-item:focus-visible{ background: var(--c-accent-dim); color: var(--c-on-accent); }
+  .contact-item .eyebrow{ color: var(--c-accent); }
+  .contact-item:hover .eyebrow, .contact-item:focus-visible .eyebrow{ color: var(--c-on-accent); }
+  .contact-item .value{ font-family: var(--f-mono); font-size: 1rem; }
+
+  .footline{
+    max-width: 1120px; margin: 0 auto; padding: 1.6rem var(--pad) 2.4rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem;
+    font-family: var(--f-mono); font-size: 0.76rem; color: var(--c-muted-ink);
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.is-visible{ opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mini">이상화 · SANGHWA LEE</div>
+    <nav class="topnav">
+      <a href="#strengths">STRENGTHS</a>
+      <a href="#project">PROJECT</a>
+      <a href="#objective">OBJECTIVE</a>
+      <a href="#profile">PROFILE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">TECHNICAL SERVICE PLANNER</span>
+    <h1>기능보다 먼저,<br><mark>데이터 흐름과 시스템 연결</mark>을<br>설계합니다.</h1>
+    <div class="hero-sub">
+      <p>여러 기능이 어떻게 연결되고 어디서 부딪히는지를 먼저 파악한 뒤, 그 구조 위에서 기능을 하나씩 설계합니다.</p>
+      <p>게임 시스템을 설계하며 다진 구조화와 예외 처리 감각을, 서비스 기획에도 그대로 적용하고 있습니다.</p>
+    </div>
+
+    <div class="name-row">
+      <span class="name-kr">이상화</span>
+      <span class="name-en">SANGHWA LEE</span>
+      <span class="name-role">원광대학교 게임콘텐츠학과 3학년</span>
+    </div>
+
+    <div class="hero-meta">
+      <a class="pill solid" href="mailto:pcman8130@gmail.com">✉ pcman8130@gmail.com</a>
+      <a class="pill" href="tel:+821057778130">☎ 010-5777-8130</a>
+      <a class="pill" href="https://github.com/pcman8130-cloud" target="_blank" rel="noopener">↗ github.com/pcman8130-cloud</a>
+    </div>
+  </div>
+</section>
+
+<section class="on-paper" id="strengths">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">CORE COMPETENCIES</span>
+      <h2>시스템 설계와 프로토타입 구현으로<br>검증한 네 가지 역량</h2>
+    </div>
+
+    <div class="strength-grid reveal">
+      <article class="strength-card">
+        <span class="eyebrow tag">SYSTEM ARCHITECTURE</span>
+        <h3>구조를 나누고 연결합니다</h3>
+        <p>데이터 모델, 비즈니스 로직, UI 인터랙션을 나누어 설계합니다. 기능이 늘거나 정책이 바뀌어도 다른 부분에 영향이 번지지 않도록, 모듈 단위로 요구사항 정의서(PRD)를 작성합니다.</p>
+        <div class="evidence"><b>적용 사례</b> — 데이터·계산·동작 컴포넌트를 분리한 유저 상호작용 시스템 설계</div>
+      </article>
+
+      <article class="strength-card">
+        <span class="eyebrow tag">LOGICAL REASONING</span>
+        <h3>규칙에 근거를 만듭니다</h3>
+        <p>서비스 정책과 시스템 규칙이 감이 아니라 근거를 갖도록 설계합니다. 자원 소모량, 밸런스 수치, 핵심 기믹을 왜 그렇게 정했는지 데이터로 설명할 수 있어야 한다고 생각합니다.</p>
+        <div class="evidence"><b>적용 사례</b> — 대식세포 항원 제시와 부위 파괴 메커니즘을 반영한 수치 밸런스 설계</div>
+      </article>
+
+      <article class="strength-card">
+        <span class="eyebrow tag">PROTOTYPING &amp; TECH EXECUTION</span>
+        <h3>생각한 것을 빠르게 확인합니다</h3>
+        <p>기획서로 끝내지 않고, 프론트·백엔드 동작 원리를 이해한 상태로 실제 동작하는 프로토타입을 직접 만들어 확인합니다. 프로세스 흐름을 주석 단위까지 적어두면 개발 단계의 병목이 크게 줄어든다는 걸 경험으로 압니다.</p>
+        <div class="evidence"><b>적용 사례</b> — Next.js + Supabase 기반 풀스택 MVP 직접 구축 및 검증</div>
+      </article>
+
+      <article class="strength-card">
+        <span class="eyebrow tag">EDGE CASE HANDLING</span>
+        <h3>사용자가 겪을 문제를 미리 찾습니다</h3>
+        <p>정상 흐름(Happy Path)만 가정하지 않고, 다중 입력·네트워크 지연·확률 편차·화면 간섭 같은 예외 상황을 설계 단계에서 미리 확인합니다.</p>
+        <div class="evidence"><b>적용 사례</b> — 이중 체력 시스템 예외 처리, 드랍 재화 UI 렌더링 간섭 해결, 15% 확률 편차 보정 알고리즘 설계</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="on-ink" id="project">
+  <div class="wrap">
+    <div class="project-head reveal">
+      <span class="eyebrow">FEATURED PROJECT</span>
+      <h2 class="project-title">배추리<br>매니저</h2>
+      <p class="project-desc">익산시 신동의 외국인 세입자 밀집 지역을 위한 다국어(한·영·중·베) 생활폐기물 분리배출 안내·알림 서비스. 팀 404의 3주 캡스톤 프로젝트로, 전담 개발자가 없어 제가 AI 코딩 어시스턴트를 활용해 서비스 기획과 풀스택 MVP 개발을 직접 리딩했습니다.</p>
+    </div>
+
+    <ul class="role-list reveal">
+      <li>문제 정의, 요구사항 명세(PRD)와 DB 스키마 설계</li>
+      <li>Supabase RLS(Row Level Security) 기반 데이터 보안 정책 수립</li>
+      <li>다국어 번역 API·SMS 알림(Solapi) 연동, Vercel 배포와 최종 검증</li>
+    </ul>
+
+    <div class="stack-row reveal">
+      <span class="chip">Next.js</span>
+      <span class="chip">TypeScript</span>
+      <span class="chip">Tailwind CSS</span>
+      <span class="chip">Supabase (Auth · DB · RLS)</span>
+      <span class="chip">Google Cloud Translation API</span>
+      <span class="chip">Solapi (SMS)</span>
+      <span class="chip">Git / GitHub</span>
+    </div>
+
+    <div class="case-list reveal">
+      <div class="case-block">
+        <h4>조례 원문 기반 데이터 정합성 확보</h4>
+        <div class="case-row"><span class="label">문제</span><p>초기 데이터의 분류 기준이 명확하지 않아, 세입자가 실제로는 다르게 처리해야 하는 품목을 잘못 배출할 위험이 있었습니다.</p></div>
+        <div class="case-row"><span class="label">해결</span><p>익산시 폐기물 관리 조례(제2584호) 원문을 전수 대조해 30여 개 품목의 배출 규정을 다시 검증하고, 혼동이 잦았던 스티로폼 용기류의 오분류를 바로잡았습니다.</p></div>
+        <div class="case-row"><span class="label">결과</span><p>조례 근거를 갖춘 FAQ 4개를 4개 언어로 새로 만들어 배포 사이트에 반영했습니다.</p></div>
+      </div>
+      <div class="case-block">
+        <h4>인증·보안을 고려한 실사용 수준의 MVP</h4>
+        <div class="case-row"><span class="label">문제</span><p>로그인 없이 쓰는 세입자 화면과, 집주인만 접근해야 하는 데이터가 한 서비스 안에 함께 있어야 했습니다.</p></div>
+        <div class="case-row"><span class="label">해결</span><p>사용자 권한에 따라 데이터가 격리되도록 Supabase RLS 정책을 직접 설계·적용하고, 다국어 번역과 SMS 발송 파이프라인을 실제로 동작하도록 구축했습니다.</p></div>
+        <div class="case-row"><span class="label">결과</span><p>목업이 아니라 로그인·DB·SMS까지 실제로 작동하는 MVP를 배포까지 완료했습니다.</p></div>
+      </div>
+    </div>
+
+    <div class="links-row reveal">
+      <a class="pill" href="https://github.com/pcman8130-cloud/BAECHURI_404/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      <a class="pill" href="https://github.com/pcman8130-cloud/BAECHURI_404/blob/main/docs/기획/익산시_조례_검증_발표참고자료.md" target="_blank" rel="noopener">케이스 스터디</a>
+      <a class="pill" href="https://baechuri-404.vercel.app" target="_blank" rel="noopener">배포 사이트</a>
+      <a class="pill" href="https://github.com/pcman8130-cloud/BAECHURI_404/commits/main" target="_blank" rel="noopener">커밋 이력</a>
+    </div>
+  </div>
+</section>
+
+<section class="on-paper" id="objective">
+  <div class="wrap">
+    <div class="objective-grid">
+      <div class="objective-head reveal">
+        <span class="eyebrow" style="color:var(--c-accent-dim); display:block; margin-bottom:.8rem;">OBJECTIVE</span>
+        <h2>개발팀이 바로 구현할 수 있는<br>기획을 만듭니다</h2>
+      </div>
+      <div class="objective-body reveal">
+        <p>데이터 스키마와 비즈니스 로직이 맞물리도록 미리 설계해두면, 개발 단계에서 다시 논의할 일이 줄어든다고 생각합니다.</p>
+        <p>서비스 규모가 커지더라도 유지보수와 확장이 쉬운 구조를 만들고, 사용자의 예외적인 행동까지 미리 살펴보는 프로덕트 매니저가 되고 싶습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-ink" id="profile">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--c-accent); display:block; margin-bottom:1.6rem;">SKILL SET &amp; TOOLKIT</span>
+    <div class="skill-groups-grid">
+      <div class="skill-group reveal">
+        <span class="eyebrow">SERVICE &amp; SYSTEM DESIGN</span>
+        <div class="skill-tags">
+          <span class="chip">PRD / 요구사항 정의</span>
+          <span class="chip">DB 스키마 설계</span>
+          <span class="chip">유저 플로우</span>
+          <span class="chip">게임 시스템·밸런스 설계</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="eyebrow">TECH STACK</span>
+        <div class="skill-tags">
+          <span class="chip">TypeScript</span>
+          <span class="chip">Next.js</span>
+          <span class="chip">Supabase</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">Unity (C#)</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="eyebrow">DATABASE &amp; SECURITY</span>
+        <div class="skill-tags">
+          <span class="chip">PostgreSQL (Supabase)</span>
+          <span class="chip">RLS 정책 설계</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="eyebrow">COLLABORATION &amp; DEVOPS</span>
+        <div class="skill-tags">
+          <span class="chip">Git / GitHub</span>
+          <span class="chip">REST API 연동</span>
+          <span class="chip">AI 코딩 어시스턴트 활용</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap reveal">
+    <h2>함께 만들<br><span>준비가 되어 있습니다.</span></h2>
+
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:pcman8130@gmail.com">
+        <span class="eyebrow">EMAIL</span>
+        <span class="value">pcman8130@gmail.com</span>
+      </a>
+      <a class="contact-item" href="tel:+821057778130">
+        <span class="eyebrow">PHONE</span>
+        <span class="value">010-5777-8130</span>
+      </a>
+      <a class="contact-item" href="https://github.com/pcman8130-cloud" target="_blank" rel="noopener">
+        <span class="eyebrow">GITHUB</span>
+        <span class="value">github.com/pcman8130-cloud</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="footline">
+  <span>이상화 · SANGHWA LEE</span>
+  <span>SERVICE PLANNER / PM PORTFOLIO</span>
+</div>
+
+<script>
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+</script>
+
+</body>
+</html>
